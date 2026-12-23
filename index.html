@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heidi's Songbook — Full Playlist</title>
+<title>Felix's Songbook — Full Playlist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
@@ -147,13 +147,17 @@
       <div class="now-playing-num" id="npNum"></div>
       <div class="now-playing-title" id="npTitle"></div>
       <div class="video-frame">
-    <iframe id="player" src="" allow="autoplay" allowfullscreen></iframe>
+    <iframe id="player" src="https://www.youtube.com/embed/videoseries?si=BeKthS5YdqeOHfzq&amp;list=PLXrk3j
+     lyaw_8V61Ls2dba5-RLNyrztQKV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; 
+     clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" 
+     allowfullscreen></iframe>
       </div>
       <div class="controls">
         <button class="nav-btn prev" id="prevBtn">&larr; Previous</button>
         <button class="nav-btn next" id="nextBtn">Next &rarr;</button>
       </div>
-      <a class="open-drive" id="openDrive" href="#" target="_blank" rel="noopener">Open this clip in Google Drive &#8599;</a>
+      <a class="open-drive" href="https://www.youtube.com/playlist?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV" target="_blank" 
+       rel="noopener">Open full playlist on YouTube &#8599;</a>
     </div>
 
     <div class="list-card" id="list"></div>
@@ -162,81 +166,81 @@
 
 <script>
 const SONGS = [
-  {n:1,  title:"HEIDI", id:"10rzVEFB_XzWAj9kptKKyb5-A55KFc5sM"},
-  {n:2,  title:"Read Head Reggae", id:"11exAGTPJvxdgD3t-JDo_PCSjiJudZzlA"},
-  {n:3,  title:"Rainbow", id:"1rKTG5IYJhC9GVFxNTIQjR9oy6qfiMfoD"},
-  {n:4,  title:"I Don\u2019t Know", id:"1KqhOUm-MhXfpx9U0y0KU80NrkTf0DhmS"},
-  {n:5,  title:"Superman", id:"1abbxmLHNyZTljynDYtpN4t_CjTsUAN0J"},
-  {n:6,  title:"Bird in the Sky", id:"1xSy-NoeeTdYX3Rz-aQtcLKcUwQy0VI7J"},
-  {n:7,  title:"Gotta Dance to Rock", id:"1lXODY_BryggPW3TpwjJ21XtLUH31F0ZF"},
-  {n:8,  title:"Live the Old Times Again", id:"1UIr6pWw3xBdqg0kNj8L2pdAUDTcEmZVf"},
-  {n:9,  title:"I Know", id:"11MA62SvV_S2YxKQtakSBofUFYIcO0Dz-"},
-  {n:10, title:"Sonne", id:"17a3HPgql7MesIyK8UTBMKZA0D0tBWsg3"},
-  {n:11, title:"1st Love", id:"1-OsjI2XLQIq_Xwz4QOD3hovtHVBSBjjQ"},
-  {n:12, title:"You\u2019re Gone!", id:"1EMUlSmCx-Ih4Ki3_1ILMvUexOUnirFSX"},
-  {n:13, title:"Go!", id:"1FOmYnfvcErkDKbunkwLI5pFgJXyiaMAk"},
-  {n:14, title:"V Luv U", id:"1jU7UxCVPy-VkYo2Mkkgam3MluIaz1ifA"},
-  {n:15, title:"Walk Away", id:"1iZ-9waDNuXe_Y8mVLOpkemik4AN9AohY"},
-  {n:16, title:"Living in the Moment", id:"1bLEdhzaHq-Zqa2WfvXmSCOrk_9LkrEcS"},
-  {n:17, title:"Maybe Tomorrow", id:"17jaSPDjGDhvMZMi6Yn9f9llAp9OqfaE6"},
-  {n:18, title:"We Go On!", id:"1u4OlhKwhluLX6nVVYbYjZ7MOHskdMhNF"},
-  {n:19, title:"What they Say", id:"1dWy3Gdo89le-t5yklVPk4rslsjU4GkYv"},
-  {n:20, title:"Velvet Afterglow", id:"1m1gbKodBlxKc-4NWZ_N4vTsyhXWAWifm"},
-  {n:21, title:"Velvet Afterglow (Reggae)", id:"171WmGIGTswCenPb0vWf0nSotBWcAmRQX"},
-  {n:22, title:"What\u2019s this Song!", id:"1z2cBKTrZaFzX8ii9gz-WrOzttaoMnziM"},
-  {n:23, title:"Give Me Summer!", id:"1pBl4f2fLYo4vBj_DuazAiiRpwfIUaMG0"},
-  {n:24, title:"Pretty Little Mess", id:"1RoHRna8NFbs75z2jea66NuUcxVfbpC7H"},
-  {n:25, title:"Turning Water into Wine", id:"1V-_arbJ_G5fU0xDtVtSdvst4WqT9mQjm"},
-  {n:26, title:"Stop Dreaming", id:"1n1DKTfUpnSuUYnL6HYgIkEEfpo7D-r4V"},
-  {n:27, title:"Where Sunflowers Don\u2019t Grow", id:"1r73BU45JrgENHTvG3I3hb4mPtc_hGYvs"},
-  {n:28, title:"Sleeping in the Sunshine", id:"1PQw2pyFA_870qulzLORenJSsMeiNPgUC"},
-  {n:29, title:"Darling has Come", id:"1E9Uh4K2hqelgVDZVmPH0ZV5lH94WRiOv"},
-  {n:30, title:"Aadarei", id:"1hUTnSImfrWzX1ITicWRT5-hBa2epBytj"},
-  {n:31, title:"Island Time", id:"1JV0Q6QCEzuoPwx21ZxqoU-mu3cdlQrJX"},
-  {n:32, title:"Sri Lanka, You Shine", id:"1izHqpNcHisIFUy5lfaPijc0Kq7akkgpz"},
-  {n:33, title:"Under the Mango Tree", id:"195TVIwxMqkj-yQ6j8sKXu74icBmr6sI0"},
-  {n:34, title:"Eighty Countries and Counting", id:"1M6CcVIwoMuShlEOsrjtMtCGdbxKm3RTt"},
-  {n:35, title:"Hoiya Hoiya", id:"1VbAquRMD9fpo0zyXy-yk-1CkOs3bCjJo"},
-  {n:36, title:"Wasting My Time", id:"1-ddW2wjwvusRfC8yBF_UX1IyImoEMm4-"},
-  {n:37, title:"In the Candlelight", id:"1CtL527aA8QW7gwjH7CYqo_vymjGIew8A"},
-  {n:38, title:"There\u2019s a Place", id:"1lurtSj6qDZ5V-aMaUMPnBEuOBb1Q3xNE"},
-  {n:39, title:"Out of Nowhere", id:"1efBFDE2mykclERN-WhFuk2m7ocdaTHn3"},
-  {n:40, title:"Happy Hit Record", id:"1ZjrR3G6eCRYZtUfkzi8gqGP240XSwvnn"},
-  {n:41, title:"He\u2019s Around", id:"1dy7ffDf2JxZQSV0IbZvt2iCTtSumVr1E"},
-  {n:42, title:"Sri Lanka", id:"1sZZji6Wbx5Atj3ubNQE1xddLom6FZNXG"},
-  {n:43, title:"My Tru Luv", id:"1bBoXYASsAi8nZjplioUSsghTKXADitH1"},
-  {n:44, title:"The Road of Life", id:"13TV6SjHxuO4vTui6QiFJfHqeSxikehCT"},
-  {n:45, title:"Empty Room", id:"1MWr1sQoPRfaK1CByHKAZLDBM1ULD1unB"},
-  {n:46, title:"Too Late", id:"1-kqWcpbLJvRtZb5mev54ChCqYuPNf5FX"},
-  {n:47, title:"Love Song, Thru and Thru", id:"1DvT0WUbGpAc_kBx63L-dwdGYhQ83SYbz"},
-  {n:48, title:"(I want to) Eat U Up!", id:"1VJVn8I5PXx53Iozyk4RJzACKKnNYSvbD"},
-  {n:49, title:"So Long, Bye Bye", id:"1npBMvmKUFN5_tTNqyNDlKudRGV-H4iJs"},
-  {n:50, title:"Coconuts from Sri Lanka", id:"1Uxr6TzQ_zgcCjfNNZT_98pGELrg-pI41"},
-  {n:51, title:"Ndisekhaya, Cape Town", id:"1-ZS6-9XNMuTLW_MPZEYAnpAcya9nB1Yy"},
-  {n:52, title:"I'll Wait for You", id:"1zmY40DBKwXGUsQvePEBRor7Fxa0VHzv_"},
-  {n:53, title:"Keep Moving", id:"1GuMPr18O1j44BZupyeOFl6H3x2grzgY1"},
-  {n:54, title:"Right Till the End", id:"1kLH6hbg20idI_wI8s-qfVBrsYR7m6roW"},
-  {n:55, title:"Don't Know Where", id:"1NpQe0Vn3PJLCx49W0PNhxbCQrGUXMbh4"},
-  {n:56, title:"What's this Song (Stuck on Repeat)", id:"1guR4x3DXH8W3YGOVo-BpEsUfzy8bHd4q"},
-  {n:57, title:"Born at the Right Time", id:"1iLurcLzUQMjfxB5WI5WnKi1dyyk_GeA8"},
-  {n:58, title:"Out of Nowhere (A capella)", id:"1Nvvz1WQ-UN7RHG500gx1Xa0D5O0sIuSz"},
-  {n:59, title:"Problem Child", id:"1QzSZtcgxkWw2rYy1lkuFBoWKCsSY3CEx"},
-  {n:60, title:"Feel Good", id:"1MgcSnfKYeQg1HIkpnZyOcPN8yjLQyRIB"},
-  {n:61, title:"Hell, it's Christmas Time!", id:"1D-h1rZA6nsiviHyt4TDlR_TsMdiGSinC"},
-  {n:62, title:"Lay Down, Cool Down", id:"1WEaVIu2MYSpWWrF-i69N35eFRRsSibqe"},
-  {n:63, title:"Yes, I'm In (to your smile)", id:"1iOTknaOv6YwG8RSjassqU4b3zvwd1qCv"},
-  {n:64, title:"Come Home", id:"19osDmluQJUd3z2IJq129iCaCKgXeXxqz"},
-  {n:65, title:"Lay Down, Cool Down", id:"1WEaVIu2MYSpWWrF-i69N35eFRRsSibqe"},
-  {n:66, title:"Heal Me", id:"1LgQF33G-GUW7jwy8vSSQmspbBRGhaX2I"},
-  {n:67, title:"So Long", id:"1KYTw5rKO0IADUjtNk8MfkyipAR0q08Gu"},
-  {n:68, title:"You Turn Me On!", id:"14BlnGf_8PGEOVd_d_x9Dc2CYo9pujVoz"},
-  {n:69, title:"Can't Deny It", id:"1qUrJh30l39j1wMaFMPwGImNkANYBItXD"},
-  {n:70, title:"I'll Keep a Place for You", id:"1UU9LKjkxkxF53Pd8gbbpNciN2Ft2bpCe"},
-  {n:71, title:"Saltwater Saturday", id:"1Q7k8IMGyoSYPD9GEcAXB97Wl-IaDxkE_"},
-  {n:72, title:"Head Up, Weary Traveler", id:"1Q7rjAzIIqvMwNPJHZqDmM8Q_BiES5XfQ"},
-  {n:74, title:"In Deep", id:"1v_ZMW6KdUO9c9e5hyY9f1_GmQZ3t-rjD"},
-  {n:75, title:"Want You", id:"1wrybvVL9oK6HZPLZLTEMGpxcPd215JeN"},
-  {n:76, title:"Every Road Feels Home", id:"1XvMlHo5_UMzaGfAW7uEbscQ0onMdv5ZF"}
+  {n:1,  title:"HEIDI", id:"https://youtu.be/kEXZSxD7WN4?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:2,  title:"Read Head Reggae", id:"https://youtu.be/BryhC80ilhM?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:3,  title:"Rainbow", id:"https://youtu.be/P67awsFuMq0?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:4,  title:"I Don't Know", id:"https://youtu.be/YdE1-S8jEr8?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:5,  title:"Superman", id:"https://youtu.be/jEgs6Kex4UI?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:6,  title:"Bird in the Sky", id:"https://youtu.be/jEgs6Kex4UI?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:7,  title:"Gotta Dance to Rock", id:"https://youtu.be/SjAdwul-RyU?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:8,  title:"Live the Old Times Again", id:"https://youtu.be/nsyn2QnLDKE?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:9,  title:"I Know", id:"https://youtu.be/h29unNA0P0Y?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:10, title:"Sonne", id:"https://youtu.be/aK4E2Gen7WE?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:11, title:"1st Love", id:"https://youtu.be/tVlYjdUamZc?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:12, title:"You're Gone!", id:"https://youtu.be/tVlYjdUamZc?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:13, title:"Go!", id:"https://youtu.be/Qlp2JrAQp-E?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:14, title:"V Luv U", id:"https://youtu.be/Xdjpe_YTLQc?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:15, title:"Walk Away", id:"https://youtu.be/DC8KFwPS-yU?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:16, title:"Living in the Moment", id:"https://youtu.be/CHIbv7EInog?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:17, title:"Maybe Tomorrow", id:"https://youtu.be/7oR3oXaQqis?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:18, title:"We Go On!", id:"https://youtu.be/hW7qHB2ASI0?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:19, title:"What they Say", id:"https://youtu.be/F9op4ccbaAg?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:20, title:"Velvet Afterglow", id:"https://youtu.be/1guSTQsmpdo?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:21, title:"Velvet Afterglow (Reggae)", id:"https://youtu.be/pxAd8urTpTw?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:22, title:"What's this Song!", id:"https://youtu.be/jiXb1aMRQIM?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV 23"},
+  {n:23, title:"Give Me Summer!", id:"https://youtu.be/h-7ot1_-8yQ?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:24, title:"Pretty Little Mess", id:"https://youtu.be/QxvEBbRs5Wg?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:25, title:"Turning Water into Wine", id:"https://youtu.be/aFLNAhynz3o?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:26, title:"Stop Dreaming", id:"https://youtu.be/ae6YulpncLI?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:27, title:"Where Sunflowers Don't Grow", id:"https://youtu.be/f92fTKIbbM4?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:28, title:"Sleeping in the Sunshine", id:"https://youtu.be/zDmrG_1tqSc?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:29, title:"Darling has Come", id:"https://youtu.be/l8XgzmqV9dk?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:30, title:"Aadarei", id:"https://youtu.be/OHY8s8puKc0?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:31, title:"Island Time", id:"https://youtu.be/94fuy3shd4M?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:32, title:"Sri Lanka, You Shine", id:"https://youtu.be/1-BHxCUDWpw?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:33, title:"Under the Mango Tree", id:"https://youtube.com/playlist?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV&si=iJ57o29KKmrygUc9"},
+  {n:34, title:"Eighty Countries and Counting", id:"https://youtu.be/Lwrri-1RCzA?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:35, title:"Hoiya Hoiya", id:"https://youtu.be/D2amRp8sWl4?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:36, title:"Wasting My Time", id:"https://youtu.be/dazZzQ-FVKg?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:37, title:"In the Candlelight", id:"https://youtu.be/uYtWnCFcNRo?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:38, title:"There's a Place", id:"https://youtu.be/kN7Sr-BU1Fw?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:39, title:"Out of Nowhere", id:"https://youtu.be/dxifjuMWEXQ?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:40, title:"Happy Hit Record", id:"https://youtu.be/S01K395Ylbc?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:41, title:"He's Around", id:"https://youtu.be/I7IfkaBzLF0?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:42, title:"Sri Lanka", id:"https://youtu.be/6FIyY-DCWrc?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV&t=10"},
+  {n:43, title:"My Tru Luv", id:"https://youtu.be/GU8Fys_l__Q?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:44, title:"The Road of Life", id:"https://youtu.be/ZfXyHEiCPhM?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:45, title:"Empty Room", id:"https://youtu.be/qTXRqNDaQbE?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:46, title:"Too Late", id:"https://youtu.be/mpJaepCvX6U?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:47, title:"Love Song, Thru and Thru", id:"https://youtu.be/zTG6XWTjsxI?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:48, title:"(I want to) Eat U Up!", id:"https://youtu.be/lPM1jtNSSQs?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:49, title:"So Long, Bye Bye", id:"https://youtu.be/xT2ti4MmIBs?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:50, title:"Coconuts from Sri Lanka", id:"https://youtu.be/g8r1b-KI8V0?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:51, title:"Ndisekhaya, Cape Town", id:"https://youtu.be/uQiONm1vQaI?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:52, title:"Keep Moving", id:"https://youtu.be/-oPPzZJ7kgE?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:53, title:"I'll Keep a Place for You", id:"https://youtu.be/6p4YeyzgfXw?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"}, 
+  {n:54, title:"Right Till the End", id:"https://youtu.be/O0Gurn2EiRo?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:55, title:"Don't Know Where", id:"https://youtu.be/W2Brn2AA6Cs?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:56, title:"What's this Song (Stuck on Repeat)", id:"https://youtu.be/jiXb1aMRQIM?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:57, title:"Born at the Right Time", id:"https://youtu.be/0x_jXz1V0vQ?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:58, title:"Out of Nowhere (A capella)", id:"https://youtu.be/MPiDqmM5BuQ?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:59, title:"Problem Child", id:"https://youtu.be/OfdNtU8nnX0?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  
+  {n:61, title:"Hell, it's Christmas Time!", id:"https://youtu.be/v7YGd1rA8T0?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:62, title:"Lay Down, Cool Down", id:"https://youtu.be/3IFYn5wrLsI?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:63, title:"Yes, I'm In (to your smile)", id:"https://youtu.be/edHjbF_dItQ?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:64, title:"Come Home", id:"https://youtu.be/30wDMSUXEg4?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:65, title:"Feel Good", id:"https://youtu.be/etDU333BebI?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:66, title:"Heal Me", id:"https://youtu.be/G4yLfeNtU18?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:67, title:"So Long", id:"https://youtu.be/KLE8ODrcCDY?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:68, title:"Turn Me On!", id:"https://youtu.be/PX1YzxacrD8?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:69, title:"Can't Deny It", id:"https://youtu.be/g666rSXWy2E?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:70, title:"Head Up, Weary Traveler", id:"https://youtu.be/sciTgfdYhww?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:71, title:"Saltwater Saturday", id:"https://youtu.be/oKxd_MN6ALU?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:72, title:"In Deep", id:"https://youtu.be/n6LAZvrD8ME?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:73, title:"Want You", id:"https://youtu.be/iM8x4S9VCps?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV"},
+  {n:74, title:"I'll Wait for You", id:"https://youtu.be/9DuF5IupjTk"},
+  {n:75, title:"Every Road Feels Home", id:"https://youtu.be/wRB3e-hCbi4"}
 ];
 
 let current = 0;
@@ -262,14 +266,17 @@ function renderList() {
 }
 
 function loadSong(i) {
-current = i;
-const song = SONGS[i];
+  current = i;
+  const song = SONGS[i];
+  const ytId = getYouTubeId(song.id);
 
-player.src = `https://drive.google.com/file/d/${song.id}/preview`;
-console.log("Loading song:", song.title, player.src);
+  player.src = `https://www.youtube.com/embed/${ytId}?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV`;
+  console.log("Loading song:", song.title, player.src);
   npNum.textContent = `No. ${String(song.n).padStart(2, "0")}`;
   npTitle.textContent = song.title;
-  openDrive.href = `https://drive.google.com/file/d/${song.id}/view`;
+  if (openDrive) {
+    openDrive.href = `https://youtu.be/${ytId}?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV`;
+  }
   prevBtn.disabled = i === 0;
   nextBtn.disabled = i === SONGS.length - 1;
   renderList();
