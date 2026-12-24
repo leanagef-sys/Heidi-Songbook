@@ -264,6 +264,23 @@ function renderList() {
   });
 }
 
+function getYouTubeId(input) {
+  if (!input) return "";
+  if (/^[a-zA-Z0-9_-]{11}$/.test(input)) return input;
+  try {
+    const url = new URL(input);
+    if (url.hostname === "youtu.be") {
+      return url.pathname.replace(/^\/+/, "").split("/")[0];
+    }
+    if (url.searchParams.get("v")) {
+      return url.searchParams.get("v");
+    }
+    const embedMatch = url.pathname.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
+    if (embedMatch) return embedMatch[1];
+  } catch (_) {}
+  return "";
+}
+ 
 function loadSong(i) {
   current = i;
   const song = SONGS[i];
@@ -288,23 +305,6 @@ function loadSong(i) {
   if (activeRow) activeRow.scrollIntoView({ block: "nearest" });
 }
 
-function getYouTubeId(input) {
-  if (!input) return "";
-  if (/^[a-zA-Z0-9_-]{11}$/.test(input)) return input;
-  try {
-    const url = new URL(input);
-    if (url.hostname === "youtu.be") {
-      return url.pathname.replace(/^\/+/, "").split("/")[0];
-    }
-    if (url.searchParams.get("v")) {
-      return url.searchParams.get("v");
-    }
-    const embedMatch = url.pathname.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
-    if (embedMatch) return embedMatch[1];
-  } catch (_) {}
-  return "";
-}
- 
 loadSong(0);
 </script>
 </body>
