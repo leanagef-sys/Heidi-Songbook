@@ -147,17 +147,13 @@
       <div class="now-playing-num" id="npNum"></div>
       <div class="now-playing-title" id="npTitle"></div>
       <div class="video-frame">
-    <iframe id="player" src="https://www.youtube.com/embed/videoseries?si=BeKthS5YdqeOHfzq&amp;list=PLXrk3j
-     lyaw_8V61Ls2dba5-RLNyrztQKV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; 
-     clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" 
-     allowfullscreen></iframe>
+        <iframe id="player" src="https://www.youtube.com/embed/videoseries?si=BeKthS5YdqeOHfzq&amp;list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
       <div class="controls">
         <button class="nav-btn prev" id="prevBtn">&larr; Previous</button>
         <button class="nav-btn next" id="nextBtn">Next &rarr;</button>
       </div>
-      <a class="open-drive" href="https://www.youtube.com/playlist?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV" target="_blank" 
-       rel="noopener">Open full playlist on YouTube &#8599;</a>
+      <a class="open-drive" id="openDrive" href="https://www.youtube.com/playlist?list=PLXrk3jlyaw_8V61Ls2dba5-RLNyrztQKV" target="_blank" rel="noopener">Open song on YouTube &#8599;</a>
     </div>
 
     <div class="list-card" id="list"></div>
@@ -165,7 +161,8 @@
 </div>
 
 <script>
-const SONGS = [{n:1,  title:"HEIDI", id:"kEXZSxD7WN4"},
+const SONGS = [
+  {n:1,  title:"HEIDI", id:"kEXZSxD7WN4"},
   {n:2,  title:"Read Head Reggae", id:"BryhC80ilhM"},
   {n:3,  title:"Rainbow", id:"P67awsFuMq0"},
   {n:4,  title:"I Don't Know", id:"YdE1-S8jEr8"},
@@ -242,7 +239,6 @@ const SONGS = [{n:1,  title:"HEIDI", id:"kEXZSxD7WN4"},
   {n:75, title:"Hold On", id:"Ghtiex4lq6Q"},
   {n:76, title:"Slow Dance Till Dawn", id:"fBh2NApYWJ8"},
   {n:77, title:"Meet Me Halfway", id:"LOpdvdp4cVY"}
- 
 ];
 
 let current = 0;
@@ -283,8 +279,9 @@ function getYouTubeId(input) {
   } catch (_) {}
   return "";
 }
- 
+
 function loadSong(i) {
+  if (i < 0 || i >= SONGS.length) return;
   current = i;
   const song = SONGS[i];
   const ytId = getYouTubeId(song.id);
@@ -295,11 +292,10 @@ function loadSong(i) {
   }
 
   player.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}`;
-  console.log("Loading song:", song.title, player.src);
   npNum.textContent = `No. ${String(song.n).padStart(2, "0")}`;
   npTitle.textContent = song.title;
   if (openDrive) {
-    openDrive.href = song.id;
+    openDrive.href = `https://youtu.be/${encodeURIComponent(ytId)}`;
   }
   prevBtn.disabled = i === 0;
   nextBtn.disabled = i === SONGS.length - 1;
@@ -307,6 +303,9 @@ function loadSong(i) {
   const activeRow = list.querySelector(".song-row.active");
   if (activeRow) activeRow.scrollIntoView({ block: "nearest" });
 }
+
+prevBtn.addEventListener("click", () => loadSong(current - 1));
+nextBtn.addEventListener("click", () => loadSong(current + 1));
 
 loadSong(0);
 </script>
